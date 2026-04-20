@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic AI System</title>
+  <!-- Favicon added according to requirement -->
+  <link rel="icon" href="logo.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       SIDEBAR
+  ══════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <button class="sidebar-btn toggle-btn" id="toggleBtn" title="Toggle Sidebar">
+      <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6"  x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+      <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="6"  x2="6"  y2="18"/>
+        <line x1="6"  y1="6"  x2="18" y2="18"/>
+      </svg>
+      <span class="sidebar-label">Menu</span>
+    </button>
+
+    <button class="sidebar-btn" id="homeBtn" title="Home" onclick="goHome()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span class="sidebar-label">Home</span>
+    </button>
+
+    <button class="sidebar-btn new-chat-btn" title="New Task" onclick="newChat()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <line x1="5"  y1="12" x2="19" y2="12"/>
+      </svg>
+      <span class="sidebar-label">New Task</span>
+    </button>
+
+    <div class="sidebar-divider"></div>
+
+    <button class="sidebar-btn active" title="Task History" id="historyToggleBtn" onclick="toggleHistory()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span class="sidebar-label">History</span>
+    </button>
+
+    <div class="history-panel visible" id="historyPanel">
+      <div class="history-title">Recent Tasks</div>
+      <div id="historyList" class="history-list">
+        <div class="history-empty">No tasks yet</div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ══════════════════════════════════════
+       PAGE: LANDING
+  ══════════════════════════════════════ -->
+  <main class="page page-home active" id="pageHome">
+    <div class="hero">
+
+      <div class="brand-mark" style="position:absolute;top:20px;left:24px;z-index:2;">
+        <span class="brand-dot agent-dot"></span>
+        <span class="brand-name">Agentic AI</span>
+      </div>
+
+      <div class="agent-status-row" style="position:absolute;top:18px;right:24px;z-index:2;">
+        <span class="agent-status-dot idle"></span>
+        <span class="agent-status-text">Agents Ready</span>
+      </div>
+
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Agentic AI System
+          <span class="hero-title-line2">
+            <span class="hero-highlight" id="heroHighlight"></span><span class="typing-cursor"></span>
+          </span>
+        </h1>
+        <p class="hero-sub">
+          Multi-agent system that solves complex tasks step-by-step.<br>
+          Planner → Retriever → Analyzer → Writer — all working together.
+        </p>
+
+        <div class="input-card" id="landingInputCard">
+          <input
+            type="text"
+            id="landing-input"
+            class="main-input"
+            placeholder="e.g. Write a report on AI trends in 2025"
+            autocomplete="off"
+            autofocus
+          />
+          <div class="input-toolbar">
+            <div class="agent-pills">
+              <span class="agent-pill planner">Planner</span>
+              <span class="agent-pill retriever">Retriever</span>
+              <span class="agent-pill analyzer">Analyzer</span>
+              <span class="agent-pill writer">Writer</span>
+            </div>
+            <div style="flex:1"></div>
+            <button class="send-btn" id="landing-send-btn" title="Run Task" onclick="landingSend()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="19" x2="12" y2="5"/>
+                <polyline points="5 12 12 5 19 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="landing-footer">Agentic AI — Don't just ask. Deploy.</div>
+    </div>
+  </main>
+
+  <!-- ══════════════════════════════════════
+       PAGE: CHAT
+  ══════════════════════════════════════ -->
+  <main class="page page-chat" id="pageChat">
+    <div class="chat-container">
+
+      <header class="chat-header">
+        <div class="chat-header-inner">
+          <button class="brand-mark brand-btn" onclick="goHome()" title="Go to Home">
+            <span class="brand-dot agent-dot"></span>
+            <span class="brand-name">Agentic AI</span>
+          </button>
+          <div class="agent-status-row" id="chatStatusRow">
+            <span class="agent-status-dot idle" id="chatStatusDot"></span>
+            <span class="agent-status-text" id="chatStatusText">Ready</span>
+          </div>
+          <button class="new-chat-link" onclick="newChat()">+ New Task</button>
+        </div>
+      </header>
+
+      <div id="chat-box"></div>
+
+      <div id="typing-indicator" class="typing-indicator hidden">
+        <div class="typing-indicator-inner">
+          <div class="typing-bubble">
+            <span></span><span></span><span></span>
+            <span class="typing-label" id="typingLabel">Agents running…</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-wrapper">
+        <div class="chat-input-inner">
+          <div class="input-card" id="inputCard">
+            <textarea
+              id="user-input"
+              class="main-input"
+              placeholder="Describe a complex task for the agents..."
+              autocomplete="off"
+              rows="1"
+            ></textarea>
+            <div class="input-toolbar">
+              <div class="agent-pills">
+                <span class="agent-pill planner">Planner</span>
+                <span class="agent-pill retriever">Retriever</span>
+                <span class="agent-pill analyzer">Analyzer</span>
+                <span class="agent-pill writer">Writer</span>
+              </div>
+              <div style="flex:1"></div>
+              <button class="send-btn" id="send-btn" title="Run Task" onclick="sendMessage()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="19" x2="12" y2="5"/>
+                  <polyline points="5 12 12 5 19 12"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="cs-toast hidden" id="csToast"> Coming Soon!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
